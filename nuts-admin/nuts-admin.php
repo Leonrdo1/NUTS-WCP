@@ -2,14 +2,14 @@
 /**
  * Plugin Name: NUTS WCP
  * Description: NUTS WCP — панель управления сайтом на штатном ядре.
- * Version: 1.8.0
+ * Version: 1.9.0
  * Requires at least: 6.6
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
  */
 namespace NutsCMS;
 defined('ABSPATH') || exit;
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 require_once __DIR__.'/includes/appearance.php';
 require_once __DIR__.'/includes/status.php';
 require_once __DIR__.'/includes/community.php';
@@ -27,6 +27,7 @@ require_once __DIR__.'/includes/avatars.php';
 require_once __DIR__.'/includes/installer.php';
 require_once __DIR__.'/includes/updater.php';
 require_once __DIR__.'/includes/catalog.php';
+require_once __DIR__.'/includes/ui-mode.php';
 
 add_action('admin_menu', function () {
     add_menu_page('NUTS ПУС', 'NUTS ПУС', 'edit_pages', 'nuts-cms', function () {
@@ -66,6 +67,7 @@ add_action('admin_enqueue_scripts', function ($hook) {
         'admin' => admin_url(),
         'nutsRest' => rest_url('nuts/v1/'),
         'cmsVersion' => VERSION,
+        'uiMode' => ui_mode(),
         'versionLabel' => get_bloginfo('version').' / N '.VERSION,
         'version' => get_bloginfo('version'),
         'userId' => get_current_user_id(),

@@ -118,3 +118,9 @@ body.toplevel_page_nuts-cms #wpbody-content{float:none}
 #nuts-cms-root .nuts-offer-group h3{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 8px}
 #nuts-cms-root .nuts-offer-item{border:0;background:#fff;border:1px solid #e6e8eb;border-radius:8px;margin:0 0 6px;padding:9px 12px}
 #nuts-cms-root .nuts-offer-item input:checked~span{color:#202020}
+
+/* 1.9.0: user/dev interface modes */
+#nuts-cms-root .nuts-mode-switch{display:flex;background:rgba(255,255,255,.08);border-radius:8px;padding:3px;margin-top:20px;gap:3px}
+#nuts-cms-root .nuts-mode-switch button{flex:1;background:transparent;border:0;color:#bdbdbd;font-size:11px;font-weight:600;padding:8px 6px;border-radius:6px;cursor:pointer}
+#nuts-cms-root .nuts-mode-switch button.active{background:var(--nuts-accent,#096fd2);color:#fff}
+#nuts-cms-root .nuts-mode-switch button:focus-visible{outline:2px solid #fff;outline-offset:1px}

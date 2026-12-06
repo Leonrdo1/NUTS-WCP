@@ -4,33 +4,33 @@
     const a = nutsConfig.admin;
     const caps = nutsConfig.capabilities;
     const sections = [
-        { id: 'dashboard', label: 'Сегодня', group: 'Контент', icon: 'chart-pie', allowed: true },
-        ...[['news','Новости панели','megaphone'],['notifications','Уведомления','bell'],['developer','Страница разработчика','admin-home'],['help','Справка','editor-help']].map(([id,label,icon])=>({id,label,icon,group:id==='news'?'Контент':'Управление',allowed:true})),
+        { id: 'dashboard', label: 'Сегодня', group: 'Контент', icon: 'chart-pie', audience: 'user', allowed: true },
+        ...[['news','Новости панели','megaphone','user'],['notifications','Уведомления','bell','user'],['developer','Страница разработчика','admin-home','dev'],['help','Справка','editor-help','user']].map(([id,label,icon,audience])=>({id,label,icon,audience,group:id==='news'?'Контент':'Управление',allowed:true})),
         { id: 'catalog', label: 'Товары', group: 'Каталог', icon: 'products', url: a + 'edit.php?post_type=' + nutsConfig.catalogType, allowed: caps.content },
         { id: 'services', label: 'Услуги', group: 'Каталог', icon: 'admin-tools', url: a + 'edit.php?post_type=nuts_service', allowed: caps.content },
         { id: 'offers', label: 'Предложения', group: 'Каталог', icon: 'money-alt', allowed: caps.content },
-        { id: 'catalog-types', label: 'Конструктор разделов', group: 'Каталог', icon: 'block-default', allowed: caps.settings },
+        { id: 'catalog-types', label: 'Конструктор разделов', group: 'Каталог', icon: 'block-default', audience: 'dev', allowed: caps.settings },
         ...(nutsConfig.customTypes || []).map(t => ({ id: 'ct-' + t.slug, label: t.name, group: 'Каталог', icon: 'category', url: a + 'edit.php?post_type=' + t.slug, allowed: caps.content })),
         { id: 'blog', label: 'Блог', group: 'Контент', icon: 'edit', url: a + 'edit.php', allowed: caps.content },
         { id: 'pages', label: 'Страницы', group: 'Контент', icon: 'admin-page', allowed: true },
         { id: 'media', label: 'Медиатека', group: 'Контент', icon: 'format-image', url: a + 'upload.php', allowed: caps.content },
         { id: 'menus', label: 'Меню сайта', group: 'Контент', icon: 'menu', url: a + (nutsConfig.blockTheme ? 'site-editor.php?path=/navigation' : 'nav-menus.php'), allowed: caps.design },
-        { id: 'builder', label: 'Конструктор', group: 'Дизайн', icon: 'layout', allowed: true },
-        ...window.nutsDesign.items.map(([id,label,icon]) => ({id,label,icon,group:'Дизайн-система',allowed:id==='favicon'?caps.settings:caps.design})),
-        { id: 'status', label: 'Состояние', group: 'Управление', icon: 'dashboard', allowed: caps.settings },
+        { id: 'builder', label: 'Конструктор', group: 'Дизайн', icon: 'layout', audience: 'user', allowed: true },
+        ...window.nutsDesign.items.map(([id,label,icon]) => ({id,label,icon,audience:id==='styles'?'dev':'user',group:'Дизайн-система',allowed:id==='favicon'?caps.settings:caps.design})),
+        { id: 'status', label: 'Состояние', group: 'Управление', icon: 'dashboard', audience: 'dev', allowed: caps.settings },
         { id: 'site', label: 'Настройки сайта', group: 'Управление', icon: 'admin-settings', allowed: caps.settings },
         { id: 'contacts', label: 'Контакты', group: 'Управление', icon: 'phone', allowed: caps.settings },
-        { id: 'redirects', label: 'Перенаправления', group: 'Управление', icon: 'random', allowed: caps.settings },
+        { id: 'redirects', label: 'Перенаправления', group: 'Управление', icon: 'random', audience: 'dev', allowed: caps.settings },
         { id: 'seo', label: 'SEO', group: 'Управление', icon: 'search', allowed: caps.settings },
         { id: 'feedback', label: 'Заявки', group: 'Управление', icon: 'email', allowed: caps.settings },
-        { id: 'media-tools', label: 'Медиатека: порядок', group: 'Управление', icon: 'images-alt2', allowed: caps.settings },
-        { id: 'export', label: 'Экспорт настроек', group: 'Управление', icon: 'download', allowed: caps.settings },
-        { id: 'installer', label: 'Установщик сборки', group: 'Управление', icon: 'update', allowed: caps.settings },
-        { id: 'update', label: 'Обновление панели', group: 'Управление', icon: 'cloud-upload', allowed: caps.settings },
-        { id: 'admin-appearance', label: 'Гамма админки', group: 'Управление', icon: 'color-picker', allowed: caps.settings },
-        { id: 'users', label: 'Пользователи', group: 'Управление', icon: 'admin-users', url: a + 'users.php', allowed: caps.users },
-        { id: 'plugins', label: 'Плагины', group: 'Управление', icon: 'admin-plugins', url: a + 'plugins.php', allowed: caps.plugins },
-        { id: 'settings', label: 'Все настройки', group: 'Управление', icon: 'admin-settings', allowed: caps.settings }
+        { id: 'media-tools', label: 'Медиатека: порядок', group: 'Управление', icon: 'images-alt2', audience: 'dev', allowed: caps.settings },
+        { id: 'export', label: 'Экспорт настроек', group: 'Управление', icon: 'download', audience: 'dev', allowed: caps.settings },
+        { id: 'installer', label: 'Установщик сборки', group: 'Управление', icon: 'update', audience: 'dev', allowed: caps.settings },
+        { id: 'update', label: 'Обновление панели', group: 'Управление', icon: 'cloud-upload', audience: 'dev', allowed: caps.settings },
+        { id: 'admin-appearance', label: 'Гамма админки', group: 'Управление', icon: 'color-picker', audience: 'dev', allowed: caps.settings },
+        { id: 'users', label: 'Пользователи', group: 'Управление', icon: 'admin-users', url: a + 'users.php', audience: 'dev', allowed: caps.users },
+        { id: 'plugins', label: 'Плагины', group: 'Управление', icon: 'admin-plugins', url: a + 'plugins.php', audience: 'dev', allowed: caps.plugins },
+        { id: 'settings', label: 'Все настройки', group: 'Управление', icon: 'admin-settings', audience: 'dev', allowed: caps.settings }
     ].filter(s => s.allowed);
     const styleTarget = nutsConfig.blockTheme ? a + 'site-editor.php?path=/styles' : a + 'customize.php';
     const settings = [

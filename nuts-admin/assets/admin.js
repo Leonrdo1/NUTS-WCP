@@ -21,6 +21,12 @@
     function scrollToStart() { requestAnimationFrame(() => window.scrollTo({top:0,left:0,behavior:'instant'})); }
     function App() {
         const [sectionId, setSectionId] = useState(sectionFromHash);
+        const [uiMode, setUiMode] = useState(nutsConfig.uiMode || 'user');
+        async function switchMode(mode) {
+            setUiMode(mode);
+            try { await api({ path: '/nuts/v1/ui-mode', method: 'POST', data: { mode } }); } catch (_) {}
+        }
+        const menuSections = uiMode === 'dev' ? sections : sections.filter(s => s.audience !== 'dev');
         function openSection(item) {
             scrollToStart();
             if (item.url) { openWorkspace(item); return; }
@@ -87,14 +93,17 @@
                 h('div', { className: 'nuts-logo' }, 'NUTS ПУС', h('span', null, 'Панель управления сайтом')),
                 h('div', {className:'nuts-site-card','aria-label':'Текущий сайт'},h('strong',{title:nutsConfig.siteTitle},nutsConfig.siteTitle),nutsConfig.siteDescription&&h('span',null,nutsConfig.siteDescription)),
                 h('nav', { className: 'nuts-primary-nav', 'aria-label': 'Основные разделы NUTS' }, ['Контент', 'Каталог', 'Дизайн', 'Управление'].map(group =>
-                    h(Collapsible, { key:group, storageKey:'primary:'+group, defaultOpen:true, className:'nuts-primary-group', summaryClass:'nuts-nav-label nuts-group-heading',title:group.toUpperCase() }, sections.filter(s => s.group === group).map(item => {
+                    h(Collapsible, { key:group, storageKey:'primary:'+group, defaultOpen:true, className:'nuts-primary-group', summaryClass:'nuts-nav-label nuts-group-heading',title:group.toUpperCase() }, menuSections.filter(s => s.group === group).map(item => {
                         const active = item.url ? workspace?.url === item.url : !workspace && sectionId === item.id;
                         return h('a', { key: item.id, 'data-section': item.id, className: active ? 'active' : '', 'aria-current': active ? 'page' : undefined, href: item.url ? '#wp=' + encodeURIComponent(item.url) : item.id === 'pages' ? '#nuts-pages' : '#nuts=' + item.id,
                             onClick: e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); openSection(item); } } }, h('span', { className: 'dashicons dashicons-' + item.icon, 'aria-hidden': true }), item.label);
                     })))),
                 nutsConfig.capabilities.design && h(Collapsible, {storageKey:'design-system',className:'nuts-design-menu',summaryClass:'nuts-nav-label nuts-group-heading',defaultOpen:sections.some(s=>s.id===sectionId&&s.group==='Дизайн-система')&&!workspace,title:'Дизайн-система'},
-                    h('nav',{'aria-label':'Дизайн-система'},sections.filter(s=>s.group==='Дизайн-система').map(item=>h('a',{key:item.id,'data-section':item.id,href:'#nuts='+item.id,className:!workspace&&sectionId===item.id?'active':'','aria-current':!workspace&&sectionId===item.id?'page':undefined,onClick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();openSection(item);}}},item.label)))),
-                h(WpMenu, { selected: workspace, onOpen: openWorkspace }),
+                    h('nav',{'aria-label':'Дизайн-система'},menuSections.filter(s=>s.group==='Дизайн-система').map(item=>h('a',{key:item.id,'data-section':item.id,href:'#nuts='+item.id,className:!workspace&&sectionId===item.id?'active':'','aria-current':!workspace&&sectionId===item.id?'page':undefined,onClick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();openSection(item);}}},item.label)))),
+                uiMode === 'dev' && h(WpMenu, { selected: workspace, onOpen: openWorkspace }),
+                nutsConfig.canManage && h('div', { className: 'nuts-mode-switch', role: 'group', 'aria-label': 'Режим интерфейса' },
+                    h('button', { type: 'button', className: uiMode === 'user' ? 'active' : '', onClick: () => switchMode('user'), 'aria-pressed': uiMode === 'user' }, 'Пользователь'),
+                    h('button', { type: 'button', className: uiMode === 'dev' ? 'active' : '', onClick: () => switchMode('dev'), 'aria-pressed': uiMode === 'dev' }, 'Разработчик')),
                 h('div', { className: 'nuts-sidebar-bottom' }, 'NUTS ПУС · ' + nutsConfig.versionLabel, h('p', null, 'Панель управления сайтом'))),
             h('main', { id: 'nuts-workspace-main' },
                 h('header', null, h('span', null, 'Панель управления / ' + (workspace ? workspace.label : (sections.find(s => s.id === sectionId)?.label || 'Страницы'))), h('a', { href: nutsConfig.home, target: '_blank', rel: 'noopener' }, 'Открыть сайт ↗')),
