@@ -2,7 +2,11 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-**A simpler way for small businesses to build, manage and grow their WordPress websites.**
+**English.** NUTS WCP is a WordPress dashboard for small businesses, with built-in tools for service catalogs, SEO, and contact forms.
+
+**Русский.** NUTS WCP — панель управления сайтами на WordPress для малого бизнеса. В неё встроены каталог услуг, SEO-инструменты и формы обратной связи.
+
+**简体中文。** NUTS WCP 是面向小型企业的 WordPress 网站管理面板，内置服务目录、SEO 工具和联系表单。
 
 NUTS WCP (Website Control Panel) is an open-source management layer for WordPress developed by [NUTS.studio](https://nuts.studio). It is designed primarily for small businesses, entrepreneurs, website owners and web agencies that want to work with websites more independently, without having to involve a developer in every everyday task.
 

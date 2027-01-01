@@ -1,4 +1,4 @@
-# NUTS WCP (NUTS ПУС) — панель управления сайтом
+# NUTS WCP — панель управления сайтом
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
