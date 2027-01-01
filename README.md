@@ -2,23 +2,27 @@
 
 [English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
 
-**A modern website management layer for WordPress, built for site owners, content teams, developers and web agencies.**
+**A simpler way for small businesses to build, manage and grow their WordPress websites.**
 
-NUTS WCP (NUTS ПУС) is an open-source WordPress plugin developed by [NUTS.studio](https://nuts.studio). It consolidates everyday website administration into a dedicated workspace while retaining the standard WordPress core, authentication, user roles, REST API, themes and update mechanism. It is not a fork or a replacement for the WordPress core.
+NUTS WCP (Website Control Panel) is an open-source management layer for WordPress developed by [NUTS.studio](https://nuts.studio). It is designed primarily for small businesses, entrepreneurs, website owners and web agencies that want to work with websites more independently, without having to involve a developer in every everyday task.
+
+Instead of navigating a complex technical dashboard and assembling numerous separate plugins for common tasks, users get a modern, intuitive workspace with built-in catalog management, design and site settings, SEO tools, feedback forms, redirects and other everyday utilities. The project aims to reduce unnecessary functionality and dependencies while keeping the public website lightweight; actual resource usage depends on the installation.
+
+NUTS WCP retains the original WordPress core, its authentication, security mechanisms, user roles, themes, REST API and standard update infrastructure. The plugin extends WordPress rather than replacing or modifying its core.
 
 **Current documented version:** 1.9.0 · **License:** GPL-2.0-or-later · **Requirements:** WordPress 6.6+, PHP 8.0+
 
 [Download releases](https://github.com/Leonrdo1/NUTS-WCP/releases) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/Leonrdo1/NUTS-WCP/issues)
 
-## Why NUTS WCP?
+## Built for business, not just developers
 
-Managing a WordPress website often involves navigating numerous settings, plugins and screens. NUTS WCP aims to simplify this workflow, bring common tools into one interface and make technical settings easier to separate from daily content management.
+A business can have its website built by an agency, a developer or with the help of AI tools, and then use NUTS WCP to manage the content independently. The goal is to make the handover from website creation to daily business operations straightforward.
 
-- A unified workspace for content, design and site administration.
-- Two interface modes: **User** for daily work and **Developer** for technical tools.
-- Built-in utilities that can reduce the need for separate plugins in supported workflows.
-- Standard WordPress functionality remains accessible, including the native admin interface.
-- Self-hosted installation: the plugin runs within your WordPress site.
+- **User mode:** a focused interface for content managers and business owners, so routine edits do not require navigating engineering settings.
+- **Developer mode:** broader administration and technical tools for building, configuring and maintaining the site.
+- **WordPress permissions:** access must be configured using native roles and capabilities. The interface switch simplifies navigation; it does not itself grant or restrict permissions.
+- **Built-in functionality:** common tools in one place, reducing the need for separate plugins where existing functionality meets the site's requirements.
+- **Native updates:** the WordPress core and plugin can receive updates through their standard mechanisms, including eligible security patches automatically when configured. NUTS WCP does not modify the core, helping preserve normal upgrade paths. Backups and staging checks remain important because compatibility cannot be guaranteed.
 
 ## Features
 
@@ -76,6 +80,12 @@ The design preserves native authentication and capability checks rather than rel
 - Diagnostics depend on available server data. Notifications are not a full monitoring system.
 - There is no built-in automated backup, rollback or guaranteed post-update verification.
 
+## Development roadmap
+
+Future updates are planned to extend NUTS WCP as a business-oriented platform, with additional integrations, more automation and improved workflows for website owners and administrators.
+
+A key direction is making AI-assisted website creation easier to connect with everyday WordPress management, so businesses can build a website with appropriate tools and later maintain content themselves or delegate it to their staff. Additional business-oriented tools, integrations, design capabilities and usability improvements are being considered. These are development goals, not features of version 1.9.0; specific integrations and release dates have not yet been confirmed.
+
 ## Development and contribution
 
 Keep changes in the plugin, not WordPress core or third-party files. Maintain native permission checks, REST nonces, input validation and output escaping. Preserve the `nuts-admin` slug and keep the plugin header version and `NutsCMS\VERSION` in sync.
@@ -94,3 +104,4 @@ NUTS WCP is declared GPL-2.0-or-later in the plugin header. See [LICENSE](LICENS
 - Studio: [NUTS.studio](https://nuts.studio)
 
 NUTS WCP is an independent project and is not an official WordPress product.
+
