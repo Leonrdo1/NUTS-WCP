@@ -71,6 +71,12 @@ The plugin lives in `nuts-admin/` and uses PHP and JavaScript. It uses WordPress
 
 The design preserves native authentication and capability checks rather than relying on hiding screens. The User/Developer switch is an interface preference, not a permission boundary.
 
+## Security by design
+
+NUTS WCP provides a separate login interface and redirects ordinary requests for the standard WordPress login page to the custom entry point. This changes the default visitor-facing login workflow and can help reduce noise from basic automated scripts that expect a standard interface. Native authentication, password recovery, sessions and role-based permissions are retained.
+
+The project also aims to reduce unnecessary exposure of technical functionality and dependencies. A custom URL alone is not an access-control mechanism or a guarantee against automated attacks; supported native authentication flows remain available. No claim is made that the plugin closes specific vulnerabilities or prevents all attacks without verification. Keep WordPress, plugins and themes updated and use appropriate hosting and account protections.
+
 ## Compatibility and current scope
 
 - WordPress core files are not modified; existing themes and plugins are not intentionally overwritten.
